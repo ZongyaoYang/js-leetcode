@@ -1,0 +1,127 @@
+/**
+ * LeetCode #26: Remove Duplicates from Sorted Array
+ * Difficulty: Easy
+ *
+ * Given a sorted integer array nums, remove duplicates in place.
+ *
+ * Return k, the number of unique elements.
+ * The first k elements must contain the unique values in sorted order.
+ * Elements beyond index k - 1 do not matter.
+ *
+ * Target time complexity: O(n)
+ * Target auxiliary space complexity: O(1)
+ */
+
+function removeDuplicates(nums) {
+  // Write your solution here.
+  let write = 0;
+  for (let read = 1; read < nums.length; read++) {
+    if (nums[read] !== nums[write]) {
+        write ++;
+        nums[write] = nums[read];
+    }
+  }
+  return write + 1;
+}
+
+// ==============================
+// Test cases
+// ==============================
+
+const testCases = [
+  {
+    name: "Basic example",
+    nums: [1, 1, 2],
+    expected: [1, 2],
+  },
+  {
+    name: "Multiple duplicates",
+    nums: [0, 0, 1, 1, 1, 2, 2, 3, 3, 4],
+    expected: [0, 1, 2, 3, 4],
+  },
+  {
+    name: "Single element",
+    nums: [5],
+    expected: [5],
+  },
+  {
+    name: "All duplicates",
+    nums: [5, 5, 5, 5],
+    expected: [5],
+  },
+  {
+    name: "No duplicates",
+    nums: [1, 2, 3, 4],
+    expected: [1, 2, 3, 4],
+  },
+  {
+    name: "Duplicates at beginning",
+    nums: [1, 1, 1, 2, 3],
+    expected: [1, 2, 3],
+  },
+  {
+    name: "Duplicates at end",
+    nums: [1, 2, 3, 3, 3],
+    expected: [1, 2, 3],
+  },
+  {
+    name: "Negative numbers",
+    nums: [-3, -3, -2, -1, -1],
+    expected: [-3, -2, -1],
+  },
+  {
+    name: "Mixed signs",
+    nums: [-2, -2, 0, 0, 2, 2],
+    expected: [-2, 0, 2],
+  },
+  {
+    name: "Two identical elements",
+    nums: [0, 0],
+    expected: [0],
+  },
+  {
+    name: "Two different elements",
+    nums: [0, 1],
+    expected: [0, 1],
+  },
+  {
+    name: "Boundary values",
+    nums: [-100, -100, 0, 100, 100],
+    expected: [-100, 0, 100],
+  },
+];
+
+// ==============================
+// Test runner
+// ==============================
+
+let passed = 0;
+
+for (const [index, test] of testCases.entries()) {
+  const nums = [...test.nums];
+
+  try {
+    const k = removeDuplicates(nums);
+    const actual = nums.slice(0, k);
+
+    if (
+      k === test.expected.length &&
+      JSON.stringify(actual) === JSON.stringify(test.expected)
+    ) {
+      passed++;
+      console.log(`PASS ${index + 1}: ${test.name}`);
+    } else {
+      console.log(`FAIL ${index + 1}: ${test.name}`);
+      console.log("  Input:", test.nums);
+      console.log("  Expected k:", test.expected.length);
+      console.log("  Actual k:", k);
+      console.log("  Expected elements:", test.expected);
+      console.log("  Modified array:", nums);
+    }
+  } catch (error) {
+    console.log(`ERROR ${index + 1}: ${test.name}`);
+    console.log(error.message);
+  }
+}
+
+console.log(`\nPassed ${passed}/${testCases.length} tests`);
